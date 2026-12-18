@@ -1,65 +1,51 @@
-import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
-export const metadata: Metadata = { title: "Terms of Service" };
+export const metadata = {
+  title: "Terms of Service",
+  description: "Terms of Service and User Agreement",
+};
 
 export default function TermsPage() {
   return (
-    <div className="mx-auto max-w-2xl px-4 sm:px-6 py-10 sm:py-16">
-      <h1 className="display text-3xl sm:text-4xl mb-6">Terms of Service</h1>
-      <div className="space-y-6 text-sm text-ink-soft leading-relaxed">
-        <section>
-          <h2 className="text-ink font-semibold text-base mb-2">The service</h2>
-          <p>
-            VisaShot converts a photo you provide into a document photo cropped
-            and formatted to a specific government or organizational
-            specification, and runs an automated compliance checklist against
-            that spec. VisaShot is a formatting and pre-check tool, not a
-            government agency, and does not submit anything on your behalf.
-          </p>
-        </section>
-        <section>
-          <h2 className="text-ink font-semibold text-base mb-2">No guarantee of acceptance</h2>
-          <p>
-            Final acceptance of any photo is always at the sole discretion of
-            the issuing authority (embassy, passport office, visa processor, or
-            other body). VisaShot assists with compliance to published
-            specifications but cannot guarantee a specific authority&apos;s
-            decision. See our refund policy for what happens if a photo is
-            rejected.
-          </p>
-        </section>
-        <section>
-          <h2 className="text-ink font-semibold text-base mb-2">Your responsibilities</h2>
-          <p>
-            You confirm the photo is of yourself (or a person you have
-            authority to act for, e.g. your child), that you own the rights to
-            upload it, and that the information you provide (email, document
-            expiry date) is accurate.
-          </p>
-        </section>
-        <section>
-          <h2 className="text-ink font-semibold text-base mb-2">Payments</h2>
-          <p>
-            Prices are shown before checkout in USD. Payment is processed by
-            Stripe; we never see or store your card details. Orders are
-            fulfilled automatically once payment is confirmed.
-          </p>
-        </section>
-        <section>
-          <h2 className="text-ink font-semibold text-base mb-2">Limitation of liability</h2>
-          <p>
-            VisaShot is provided &ldquo;as is.&rdquo; To the extent permitted by
-            law, our liability for any claim relating to the service is limited
-            to the amount you paid for the order in question.
-          </p>
-        </section>
-        <section>
-          <h2 className="text-ink font-semibold text-base mb-2">Changes</h2>
-          <p>
-            We may update these terms as the service evolves; material changes
-            will be reflected on this page with an updated date.
-          </p>
-        </section>
+    <div className="min-h-screen bg-neutral-950 text-neutral-100 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-3xl mx-auto bg-neutral-900/60 border border-neutral-800 rounded-2xl p-6 sm:p-10 shadow-2xl backdrop-blur-sm">
+        <Link
+          href="/"
+          className="inline-flex items-center text-sm text-neutral-400 hover:text-neutral-200 mb-8 transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          Back to Home
+        </Link>
+        <h1 className="text-3xl font-bold tracking-tight text-white mb-2">Terms of Service</h1>
+        <p className="text-sm text-neutral-400 mb-8">Effective Date: October 31, 2026 | Governing Law: Republic of Kenya</p>
+        
+        <div className="space-y-6 text-sm text-neutral-300 leading-relaxed">
+          <section className="border-t border-neutral-800 pt-4">
+            <h2 className="text-lg font-semibold text-white mb-2">1. Acceptance of Terms</h2>
+            <p>By accessing, signing up for, or using this application, you agree to be bound by these Terms of Service. If you do not agree, you must discontinue use immediately.</p>
+          </section>
+
+          <section className="border-t border-neutral-800 pt-4">
+            <h2 className="text-lg font-semibold text-white mb-2">2. Kenya Legal Compliance</h2>
+            <p>Use of this service must comply with the Kenya Computer Misuse and Cybercrimes Act (2018), the Kenya Data Protection Act (2019), and the Consumer Protection Act (2012). Users are prohibited from reverse engineering, unauthorized scanning, or distributing malicious payloads.</p>
+          </section>
+
+          <section className="border-t border-neutral-800 pt-4">
+            <h2 className="text-lg font-semibold text-white mb-2">3. Limitation of Liability</h2>
+            <p>To the maximum extent permitted by applicable law, this software is provided &quot;AS-IS&quot; without warranties of any kind. The developer&apos;s total aggregate liability is strictly capped at KES 10,000 (or amounts paid in the preceding 3 months).</p>
+          </section>
+
+          <section className="border-t border-neutral-800 pt-4">
+            <h2 className="text-lg font-semibold text-white mb-2">4. Dispute Resolution &amp; Arbitration</h2>
+            <p>Any dispute arising from these terms shall be settled by confidential arbitration in Nairobi, Kenya, in accordance with the Arbitration Act (1995 as amended).</p>
+          </section>
+
+          <section className="border-t border-neutral-800 pt-4">
+            <h2 className="text-lg font-semibold text-white mb-2">5. Privacy &amp; Data Rights</h2>
+            <p>Your personal data is handled according to our <Link href="/privacy" className="text-emerald-400 underline hover:text-emerald-300">Privacy Policy</Link>, complying with Kenya Data Protection Act Sections 25 and 26.</p>
+          </section>
+        </div>
       </div>
     </div>
   );
